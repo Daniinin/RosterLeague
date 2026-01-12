@@ -21,6 +21,7 @@ public class MainServlet extends HttpServlet {
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         ejbRequest.clearAllEntities();
         insertInfo();
+        ;
 
         printer = response.getWriter();
         response.setContentType("text/plain");
