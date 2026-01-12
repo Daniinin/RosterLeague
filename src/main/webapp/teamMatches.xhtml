@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Meciurile Echipei</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+</h:head>
+<h:body>
+    <div class="container mt-5">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h3>Toate meciurile echipei</h3>
+            </div>
+            <div class="card-body">
+                <h:form>
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Gazde</th>
+                            <th class="text-center">Scor</th>
+                            <th>Oaspeți</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <ui:repeat value="#{standingsController.getMatchesForTeam(param['teamId'])}" var="m">
+                            <tr>
+                                <td>#{m.homeTeam.name}</td>
+                                <td class="text-center"><strong>#{m.homeGoals} - #{m.awayGoals}</strong></td>
+                                <td>#{m.awayTeam.name}</td>
+                            </tr>
+                        </ui:repeat>
+                        </tbody>
+                    </table>
+                    <a href="standings.xhtml?leagueId=#{param['leagueId']}" class="btn btn-secondary">Înapoi la Clasament</a>
+                </h:form>
+            </div>
+        </div>
+    </div>
+</h:body>
+</html>

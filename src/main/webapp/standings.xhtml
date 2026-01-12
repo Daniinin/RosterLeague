@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"><![CDATA[
+
+]]><h:head>
+    <title>Clasament Ligă</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+</h:head>
+<h:body>
+    <div class="container mt-5">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white text-center">
+                <h2>Clasament Ligă</h2>
+            </div>
+            <div class="card-body">
+                <h:form>
+                    <table class="table table-hover table-striped border">
+                        <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Echipă</th>
+                            <th class="text-center">Meciuri Jucate</th>
+                            <th class="text-center">Puncte</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <ui:repeat value="#{standingsController.getStandings(param['leagueId'])}" var="s" varStatus="status">
+                            <tr>
+                                <td>#{status.index + 1}</td>
+                                <td><strong>#{s.teamName}</strong></td>
+                                <td class="text-center">#{s.matchesPlayed}</td>
+                                <td class="text-center"><span class="badge bg-primary">#{s.points}</span></td>
+                            </tr>
+                        </ui:repeat>
+                        </tbody>
+                    </table>
+                </h:form>
+            </div>
+        </div>
+    </div>
+</h:body>
+</html>

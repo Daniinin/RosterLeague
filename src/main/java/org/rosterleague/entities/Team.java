@@ -46,7 +46,7 @@ public class Team implements Serializable {
     }
 
     @Id
-    public String getId() {
+    public Long getId() {
         return id;
     }
 
