@@ -4,7 +4,6 @@ import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import org.rosterleague.common.TeamStanding;
-import org.rosterleague.ejb.MatchesBean;
 import org.rosterleague.entities.Match;
 import java.io.Serializable;
 import java.util.List;
